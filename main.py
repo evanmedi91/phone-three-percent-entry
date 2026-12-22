@@ -17,7 +17,8 @@ LINE = (
 def main() -> None:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    assert 1 <= len(LINE) <= 140 and "\n" not in LINE
+    if not 1 <= len(LINE) <= 140 or LINE != LINE.strip() or "\n" in LINE:
+        raise ValueError("line must be one trimmed line of 1-140 chars")
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
